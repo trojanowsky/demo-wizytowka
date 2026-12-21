@@ -10,7 +10,7 @@ Bez ciasteczek i bez zapytań do innych serwerów: czcionka, zdjęcia i mapa są
 
 Wszystkie zdjęcia przeszły jedną obróbkę kolorystyczną (ciepłe cienie, mniej nasycenia, matowa czerń), żeby wyglądały jak z jednej sesji. Pliki `usl-*` to kadry 4:5 tych samych zdjęć do podglądu w cenniku.
 
-Wersja 2: logo z łukiem bramy, zdjęcia w łukach, status „otwarte teraz” liczony w czasie polskim, zespół, cennik ze zmieniającym się zdjęciem, bon podarunkowy, wejścia przy przewijaniu (wyłączone przy „ogranicz ruch”). Hero bez animacji wejścia (decyzja Szefa).
+Wersja 2: logo z łukiem bramy, zdjęcia w łukach, status „otwarte teraz” liczony w czasie polskim, zespół, cennik ze zmieniającym się zdjęciem, bon podarunkowy, wejścia przy przewijaniu (wyłączone przy „ogranicz ruch”).
 
 ## Źródła
 

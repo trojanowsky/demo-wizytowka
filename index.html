@@ -140,8 +140,11 @@ p{margin:0}
 .hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 40%;z-index:-3}
 .hero::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(13,12,9,.9) 0%,rgba(13,12,9,.6) 42%,rgba(13,12,9,.1) 78%),linear-gradient(0deg,rgba(13,12,9,.85) 0%,rgba(13,12,9,0) 38%)}
 .hero::after{content:"";position:absolute;inset:-50%;z-index:-1;opacity:.11;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero picture img{animation:settle 2.8s var(--ease) both}
+@keyframes settle{from{transform:scale(1.1);opacity:.2}to{transform:none;opacity:1}}
 .hero>.wrap{width:100%}
-.top{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:26px;padding-bottom:26px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:26px;padding-bottom:26px;animation:fade 1.2s .3s var(--ease) both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
 .nav{display:flex;align-items:center;gap:30px;font-size:15px}
 .nav a:not(.btn){position:relative;text-decoration:none;color:var(--on-ink);opacity:.86;padding:6px 0}
 .nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
@@ -149,14 +152,20 @@ p{margin:0}
 .nav a:not(.btn):hover::after{transform:scaleX(1);transform-origin:left}
 .nav .btn{min-height:44px;padding:0 18px}
 .hero-body{margin-top:auto;padding-bottom:clamp(40px,6vw,72px)}
-.status{display:inline-flex;align-items:center;gap:10px;font-size:15px;color:#ddd6ca;margin-bottom:26px}
+.status{display:inline-flex;align-items:center;gap:10px;font-size:15px;color:#ddd6ca;margin-bottom:26px;animation:up 1s .5s var(--ease) both}
 .status i{width:8px;height:8px;border-radius:50%;background:var(--on-ink-muted);flex:none}
-.status.open i{background:#8fbf7a}
+.status.open i{background:#8fbf7a;box-shadow:0 0 0 0 rgba(143,191,122,.6);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(143,191,122,.55)}70%{box-shadow:0 0 0 10px rgba(143,191,122,0)}100%{box-shadow:0 0 0 0 rgba(143,191,122,0)}}
 .hero h1{font-size:clamp(3.2rem,9.4vw,8.4rem);line-height:.9}
-.hero h1 .l{display:block}
+.hero h1 .l{display:block;overflow:hidden;padding:.1em 0 .04em;margin-top:-.1em}
+.hero h1 .l>span{display:block;animation:rise 1.1s var(--ease) both}
+.hero h1 .l:nth-child(2)>span{animation-delay:.12s}
+.hero h1 .l:nth-child(3)>span{animation-delay:.24s}
+@keyframes rise{from{transform:translateY(105%)}to{transform:none}}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .hero .row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px 48px;margin-top:34px}
-.hero .lead{max-width:30em;font-size:clamp(17px,1.5vw,19px);color:#ddd6ca}
-.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero .lead{max-width:30em;font-size:clamp(17px,1.5vw,19px);color:#ddd6ca;animation:up 1s .55s var(--ease) both}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;animation:up 1s .7s var(--ease) both}
 
 
 /* sekcje */
@@ -404,7 +413,7 @@ footer{padding:80px 0 0;border-top:1px solid var(--ink-line);font-size:15px;colo
   </div>
   <div class="wrap hero-body">
     <p class="status" data-status><i aria-hidden="true"></i><span>pn–pt 9–20, sob 9–15</span></p>
-    <h1><span class="l">Strzyżenie,</span> <span class="l">broda i golenie</span> <span class="l">brzytwą</span></h1>
+    <h1><span class="l"><span>Strzyżenie,</span></span> <span class="l"><span>broda i golenie</span></span> <span class="l"><span>brzytwą</span></span></h1>
     <div class="row">
       <p class="lead">Barber kilka minut od Placu Litewskiego. Trzy fotele, dwóch barberów i wizyty na konkretną godzinę, więc nie czekasz w kolejce.</p>
       <div class="cta">
